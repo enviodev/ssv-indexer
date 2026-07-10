@@ -1,0 +1,68 @@
+# yaml-language-server: $schema=./node_modules/envio/evm.schema.json
+name: ssv-indexer
+description: SSV Network Indexer (1:1 port of the SSV subgraph)
+# The subgraph stores addresses as lowercase hex (Bytes); keep parity.
+address_format: lowercase
+field_selection:
+  transaction_fields:
+    - hash
+    - from
+contracts:
+  - name: SSVNetwork
+    events:
+      # DAO / governance
+      - event: "DeclareOperatorFeePeriodUpdated(uint64 value)"
+      - event: "ExecuteOperatorFeePeriodUpdated(uint64 value)"
+      - event: "LiquidationThresholdPeriodUpdated(uint64 value)"
+      - event: "LiquidationThresholdPeriodSSVUpdated(uint64 value)"
+      - event: "MinimumLiquidationCollateralUpdated(uint256 value)"
+      - event: "MinimumLiquidationCollateralSSVUpdated(uint256 value)"
+      - event: "NetworkFeeUpdated(uint256 oldFee, uint256 newFee)"
+      - event: "NetworkFeeUpdatedSSV(uint256 oldFee, uint256 newFee)"
+      - event: "OperatorFeeIncreaseLimitUpdated(uint64 value)"
+      - event: "OperatorMaximumFeeUpdated(uint256 maxFee)"
+      - event: "QuorumUpdated(uint16 newQuorum)"
+      - event: "SSVNetworkUpgradeBlock(string version, uint256 blockNumber)"
+      # Account
+      - event: "FeeRecipientAddressUpdated(address indexed owner, address recipientAddress)"
+      # Clusters / validators
+      - event: "ClusterBalanceUpdated(address indexed owner, uint64[] operatorIds, uint64 indexed blockNum, uint32 effectiveBalance, (uint32 validatorCount, uint64 networkFeeIndex, uint64 index, bool active, uint256 balance) cluster)"
+      - event: "ClusterMigratedToETH(address indexed owner, uint64[] operatorIds, uint256 ethDeposited, uint256 ssvRefunded, uint32 effectiveBalance, (uint32 validatorCount, uint64 networkFeeIndex, uint64 index, bool active, uint256 balance) cluster)"
+      - event: "ClusterDeposited(address indexed owner, uint64[] operatorIds, uint256 value, (uint32 validatorCount, uint64 networkFeeIndex, uint64 index, bool active, uint256 balance) cluster)"
+      - event: "ClusterLiquidated(address indexed owner, uint64[] operatorIds, (uint32 validatorCount, uint64 networkFeeIndex, uint64 index, bool active, uint256 balance) cluster)"
+      - event: "ClusterReactivated(address indexed owner, uint64[] operatorIds, (uint32 validatorCount, uint64 networkFeeIndex, uint64 index, bool active, uint256 balance) cluster)"
+      - event: "ClusterWithdrawn(address indexed owner, uint64[] operatorIds, uint256 value, (uint32 validatorCount, uint64 networkFeeIndex, uint64 index, bool active, uint256 balance) cluster)"
+      - event: "ValidatorAdded(address indexed owner, uint64[] operatorIds, bytes publicKey, bytes shares, (uint32 validatorCount, uint64 networkFeeIndex, uint64 index, bool active, uint256 balance) cluster)"
+      - event: "ValidatorRemoved(address indexed owner, uint64[] operatorIds, bytes publicKey, (uint32 validatorCount, uint64 networkFeeIndex, uint64 index, bool active, uint256 balance) cluster)"
+      # Operators
+      - event: "OperatorAdded(uint64 indexed operatorId, address indexed owner, bytes publicKey, uint256 fee)"
+      - event: "OperatorFeeDeclarationCancelled(address indexed owner, uint64 indexed operatorId)"
+      - event: "OperatorFeeDeclared(address indexed owner, uint64 indexed operatorId, uint256 blockNumber, uint256 fee)"
+      - event: "OperatorFeeExecuted(address indexed owner, uint64 indexed operatorId, uint256 blockNumber, uint256 fee)"
+      - event: "OperatorRemoved(uint64 indexed operatorId)"
+      - event: "OperatorWhitelistUpdated(uint64 indexed operatorId, address whitelisted)"
+      - event: "OperatorMultipleWhitelistUpdated(uint64[] operatorIds, address[] whitelistAddresses)"
+      - event: "OperatorMultipleWhitelistRemoved(uint64[] operatorIds, address[] whitelistAddresses)"
+      - event: "OperatorWhitelistingContractUpdated(uint64[] operatorIds, address whitelistingContract)"
+      - event: "OperatorPrivacyStatusUpdated(uint64[] operatorIds, bool toPrivate)"
+      - event: "OperatorWithdrawn(address indexed owner, uint64 indexed operatorId, uint256 value)"
+      - event: "OperatorWithdrawnSSV(address indexed owner, uint64 indexed operatorId, uint256 value)"
+      # Staking / rewards / treasury
+      - event: "ERC20Rescued(address indexed token, address indexed to, uint256 amount)"
+      - event: "FeesSynced(uint256 newFeesWei, uint256 accEthPerShare)"
+      - event: "NetworkEarningsWithdrawn(uint256 value, address recipient)"
+      - event: "RewardsClaimed(address indexed user, uint256 amount)"
+      - event: "RewardsSettled(address indexed user, uint256 pending, uint256 accrued, uint256 userIndex)"
+      - event: "Staked(address indexed user, uint256 amount)"
+      - event: "UnstakeRequested(address indexed user, uint256 amount, uint256 unlockTime)"
+      - event: "UnstakedWithdrawn(address indexed user, uint256 amount)"
+      # Oracles / merkle roots
+      - event: "RootCommitted(bytes32 indexed merkleRoot, uint64 indexed blockNum)"
+      - event: "OracleReplaced(uint32 indexed oracleId, address indexed oldOracle, address indexed newOracle)"
+      - event: "WeightedRootProposed(bytes32 indexed merkleRoot, uint64 indexed blockNum, uint256 accumulatedWeight, uint256 quorum, uint32 oracleId, address oracle)"
+chains:
+  - id: 1 # Ethereum Mainnet
+    start_block: 17507480
+    contracts:
+      - name: SSVNetwork
+        address: "0xDD9BC35aE942eF0cFa76930954a156B3fF30a4E1"
