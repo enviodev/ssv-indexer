@@ -1,5 +1,6 @@
 # yaml-language-server: $schema=./node_modules/envio/evm.schema.json
 name: ssv-indexer
+disable_default_cross_chain: true # recommended; default in HyperIndex v4
 description: SSV Network Indexer (1:1 port of the SSV subgraph)
 # The subgraph stores addresses as lowercase hex (Bytes); keep parity.
 address_format: lowercase
